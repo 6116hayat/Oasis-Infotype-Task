@@ -1,0 +1,483 @@
+/* Base Style */
+
+/* Section 1 */
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --accent-color: #F3F4F6;
+    --primary-color: #111827;
+    --secondary-color: #F59E0B;
+}
+
+body {
+    color: var(--accent-color);
+    background-color: var(--primary-color);
+    font-family: sans-serif;
+}
+
+#section1 {
+    height: 100vh;
+    position: relative;
+    margin-bottom: 10vh;
+}
+
+/* Background Container*/
+.main-container {
+    height: 90vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-img-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.main-img-container img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+    inset: 0;
+    z-index: 0;
+    filter: brightness(0.9);
+}
+
+.tint-overlay {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.4);
+    inset: 0;
+    z-index: 5;
+}
+
+.bottom-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 8rem;
+    /* Adjust height to control fade size */
+    background: linear-gradient(to top, var(--primary-color), transparent);
+    z-index: 6;
+}
+
+/* Navigation */
+.top-navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 1rem 1rem 1rem 0.5rem;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 20;
+    background: transparent;
+}
+
+.brand {
+    font-size: 1.9rem;
+    font-weight: bold;
+    margin-right: 2.5rem;
+}
+
+.brand a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    gap: 3.5rem;
+    list-style: none;
+}
+
+.nav-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: transform 0.3s ease, text-decoration 0.3s ease;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+    transform: scale(1.2);
+}
+
+.login-btn {
+    margin-right: 5px;
+    display: inline-block;
+    text-decoration: none;
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: transform 0.3s ease, text-decoration 0.3s ease;
+}
+
+.login-btn:hover {
+    text-decoration: underline;
+    transform: scale(1.2);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--accent-color);
+    cursor: pointer;
+}
+
+/* Socials container */
+.social-column {
+    position: absolute;
+    top: 45%;
+    left: 1rem;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    z-index: 1000;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--secondary-color);
+    color: var(--accent-color);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.5rem;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: FadeUp 1s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.2s;
+    transform-origin: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.social-link:hover {
+    transform: scale(1.2);
+    box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.6),
+        2px 2px 6px rgba(0, 0, 0, 0.4);
+
+    background-color: #FBBF24;
+    border-color: var(--accent-color);
+}
+
+/* CHANGE 10: Add individual hover colors for each social platform */
+.social-link[title="Facebook"]:hover {
+    background-color: #1877F2;
+    box-shadow: 0 0 20px rgba(24, 119, 242, 0.8), 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.social-link[title="Twitter"]:hover {
+    background-color: #1DA1F2;
+    box-shadow: 0 0 20px rgba(29, 161, 242, 0.8), 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.social-link[title="Instagram"]:hover {
+    background: linear-gradient(45deg, #F56040, #E1306C, #C13584, #833AB4);
+    box-shadow: 0 0 20px rgba(225, 48, 108, 0.8), 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.social-link[title="YouTube"]:hover {
+    background-color: #FF0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* CHANGE 11: Add staggered animation delays for each social link */
+.social-link:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.social-link:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.social-link:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.social-link:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+/* CHANGE 12: Add active/click effect */
+.social-link:active {
+    transform: scale(1.2);
+    /* Slightly smaller than hover for click feedback */
+    transition: transform 0.1s ease;
+}
+
+/* CHANGE 13: Add focus effect for accessibility */
+.social-link:focus {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* CHANGE 14: Enhanced icon scaling within the link */
+.social-link i {
+    transition: transform 0.3s ease;
+}
+
+.social-link:hover i {
+    transform: scale(1.1);
+    /* Scale the icon slightly more for emphasis */
+}
+
+/* Original FadeUp animation */
+@keyframes FadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CHANGE 15: Add pulse animation for attention-grabbing effect */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* CHANGE 16: Optional - Add pulse animation to first social link as attention grabber */
+.social-link:first-child {
+    animation: FadeUp 1s ease-out forwards, pulse 2s ease-in-out 3s infinite;
+}
+
+.main-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    text-align: center;
+}
+
+.head-section {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: subFadeSlide 1s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+.dash {
+    flex-shrink: 0;
+    display: inline-block;
+    /* start with no width */
+    width: 100px;
+    height: 2px;
+    background-color: var(--secondary-color);
+}
+
+
+.center-sub-heading {
+    color: var(--secondary-color);
+    font-size: 2rem;
+    font-weight: normal;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.center-main-heading {
+    color: var(--accent-color);
+    font-size: 5.5rem;
+    font-weight: normal;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    animation: mainPopIn 1s ease-out forwards;
+}
+
+.main-top,
+.main-bottom {
+    display: block;
+}
+
+strong {
+    font-weight: bolder;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.center-btn {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.8rem 2rem;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    background-color: var(--secondary-color);
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    animation: btnFadeIn 1s ease-out forwards;
+    animation-delay: 0.8s;
+}
+
+.center-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Animation */
+
+/* socials FadeUp */
+
+
+/* center Sub-heading */
+@keyframes subFadeSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* main center heading  */
+@keyframes mainPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9s);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* center-btn */
+@keyframes btnFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design*/
+@media(max-width: 1280px) {
+    .head-section {
+        justify-content: center;
+    }
+
+    .dash {
+        display: none;
+    }
+
+    .center-main-heading {
+        font-size: 9vw;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .nav-list,
+    .login-btn {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 2rem;
+        transition: right 0.3s ease;
+        z-index: 30;
+    }
+
+    .mobile-menu.active {
+        right: 0;
+    }
+
+    .mobile-menu ul {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        list-style: none;
+    }
+
+    .mobile-menu a {
+        text-decoration: none;
+        color: var(--accent-color);
+        font-weight: bold;
+    }
+
+    .social-column {
+        left: 0.5rem;
+        gap: 1rem;
+    }
+
+    .social-link {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.2rem;
+    }
+
+    .social-link:hover {
+        transform: scale(1.3);
+        /* Slightly less scaling on mobile */
+    }
+
+    .head-section {
+        justify-content: center;
+    }
+
+    .dash {
+        display: none;
+    }
+
+    .center-sub-heading {
+        font-size: 4vw;
+    }
+
+    .center-main-heading {
+        font-size: 8vw;
+    }
+}
