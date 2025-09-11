@@ -156,7 +156,7 @@
     left: 50%;
     text-align: center;
     color: var(--accent-color);
-    background-color: rgba(243, 244, 246, 0.4);
+    background-color: rgba(243, 244, 246, 0.2);
     padding: 1rem 2rem;
     border-radius: 8px;
     opacity: 0;
@@ -184,6 +184,7 @@
 
 .sec4-overlay p {
     font-size: 1.3rem;
+    text-shadow: rgba(0, 0, 0, 0.6);
     margin-bottom: 1rem;
     transform: translateY(15px);
     opacity: 0;
